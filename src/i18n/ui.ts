@@ -9,7 +9,7 @@ export type L = { es: string; en: string };
 
 export const ui = {
   es: {
-    subtitle: 'Diseñadora de producto · UX/UI & Industrial Design',
+    subtitle: 'Diseñadora UX/UI & Industrial Design',
     description:
       'Portfolio de Clara Fernández de Araoz Serra, diseñadora de producto especializada en diseño industrial y UX/UI.',
     nav: { work: 'Trabajo', about: 'Sobre mí', contact: 'Contacto' },
@@ -76,7 +76,7 @@ export const ui = {
     backHome: 'Volver a la portada',
   },
   en: {
-    subtitle: 'Product Designer · UX/UI & Industrial Design',
+    subtitle: 'UX/UI & Industrial Designer',
     description:
       'Portfolio of Clara Fernández de Araoz Serra, a product designer focused on industrial design and UX/UI.',
     nav: { work: 'Work', about: 'About', contact: 'Contact' },
