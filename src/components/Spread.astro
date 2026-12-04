@@ -22,7 +22,7 @@ const figmaSrc =
     : '';
 
 const screenCols = s.layout === 'screens' ? Math.min(s.images.length, s.device === 'phone' ? 4 : 2) : 1;
-const galleryCols = s.layout === 'gallery' ? Math.min(s.images.length, 3) : 1;
+const galleryCols = s.layout === 'gallery' ? (s.columns ?? Math.min(s.images.length, 3)) : 1;
 // imágenes de una fase: filas de dos como máximo
 const stepRows = (s.layout === 'step' ? (s.images ?? []) : []).reduce<Img[][]>(
   (rows, img, i) => (i % 2 ? rows[rows.length - 1].push(img) : rows.push([img]), rows),

@@ -31,7 +31,7 @@ export type Spread =
   /** Fase del proceso (UX/UI): título, texto, lista, cita y 1–2 imágenes debajo. */
   | { layout: 'step'; step: Step; title: L; text?: L[]; bullets?: L[]; quote?: L; images?: Img[] }
   /** Galería de pantallas con pie de foto (2–3 columnas). */
-  | { layout: 'gallery'; images: Img[]; title?: L }
+  | { layout: 'gallery'; images: Img[]; title?: L; /** columnas (por defecto, hasta 3) */ columns?: number }
   /** Vídeo de YouTube incrustado (pon solo el id: youtube.com/watch?v=ESTE_ID). */
   | { layout: 'video'; youtube: string; title: L }
   /** Texto + imagen grande, ~50/50. `reverse` pone la imagen a la izquierda. */
@@ -58,8 +58,15 @@ export interface Project {
   subtitle?: L;
   /** Las tres palabras de la cascada. */
   keywords: [L, L, L];
+  /** Una línea para la tarjeta del proyecto en la portada y en Trabajo. */
+  summary: L;
   /** Párrafos de la descripción. */
   description: L[];
+  /**
+   * Imagen de la tarjeta, si la principal no encaja en su formato
+   * (UX/UI: apaisada 16:10; industrial: vertical 4:5). Por defecto, `hero`.
+   */
+  cardImage?: Img;
   /** Imagen grande junto al título. También se usa en el índice y para compartir. */
   hero: Img;
   /** Lado de la imagen principal en la cabecera del proyecto. */
@@ -102,6 +109,7 @@ const industrial: Project[] = [
       { es: 'Innovación', en: 'Innovation' },
       { es: 'Experiencia', en: 'Experience' },
     ],
+    summary: { es: 'Botella de ginebra con un relieve de fragmentos de hielo y una colección en tres colores.', en: 'A gin bottle with a relief of ice shards and a collection in three colours.' },
     description: [
       {
         es: 'Diseño de botella de ginebra con un relieve de fragmentos de hielo en la base. Una colección en varios colores bajo el lema de su etiqueta: «Taste the freshness».',
@@ -139,6 +147,8 @@ const industrial: Project[] = [
       { es: 'Modularidad', en: 'Modularity' },
       { es: 'Segunda oportunidad', en: 'Second chance' },
     ],
+    summary: { es: 'Lámparas modulares construidas a partir de una mesa reutilizada.', en: 'Modular lamps built from a repurposed table.' },
+    cardImage: photo('lamparas-slean/exposicion-01.jpg', 'Lámparas Slean encendidas sobre una mesa en la exposición', 'Slean lamps switched on, on a table at the exhibition'),
     description: [
       {
         es: 'Colección de lámparas creadas a partir de una mesa reutilizada, con un sistema modular de piezas, pantallas y bases intercambiables.',
@@ -189,6 +199,7 @@ const industrial: Project[] = [
       { es: 'Reflexión', en: 'Reflection' },
       { es: 'Memoria', en: 'Memory' },
     ],
+    summary: { es: 'Rediseño escultural de un perfume familiar de los años cincuenta.', en: 'A sculptural redesign of a family perfume from the 1950s.' },
     description: [
       {
         es: 'Tabu by Dana fue una de las fragancias más icónicas de su época. Como legado familiar, decidí reinterpretar el frasco desde una perspectiva contemporánea. La nueva forma traduce la tradición en una presencia atemporal y escultural.',
@@ -256,6 +267,7 @@ const industrial: Project[] = [
       { es: 'Prototipado', en: 'Prototyping' },
       { es: 'Ergonomía', en: 'Ergonomics' },
     ],
+    summary: { es: 'Silla asimétrica inspirada en Chillida que invita a la conversación.', en: 'An asymmetric chair inspired by Chillida that invites conversation.' },
     description: [
       {
         es: 'Silla inspirada en las formas geométricas de Chillida. Su forma asimétrica obliga al usuario a sentarse en un ángulo que invita a la conversación, convirtiéndose así en una silla narcisista.',
@@ -283,6 +295,7 @@ const industrial: Project[] = [
       { es: 'Orgánico', en: 'Organic' },
       { es: 'Escultórico', en: 'Sculptural' },
     ],
+    summary: { es: 'Casa para pájaros de curvas orgánicas que evoca la forma de un pájaro.', en: 'A birdhouse of organic curves that evokes the shape of a bird.' },
     description: [
       {
         es: 'Casa para pájaros inspirada en curvas fluidas y formas orgánicas. Un refugio funcional con una estética ligera que armoniza con el entorno natural y representa la forma abstracta de un pájaro.',
@@ -307,6 +320,7 @@ const industrial: Project[] = [
       { es: 'Accesibilidad', en: 'Accessibility' },
       { es: 'Evolución', en: 'Evolution' },
     ],
+    summary: { es: 'Un tambor giratorio para llevar los palos de golf ordenados en una bolsa más pequeña.', en: 'A rotating drum that keeps golf clubs tidy in a smaller bag.' },
     description: [
       {
         es: 'Orbit es un nuevo concepto de transporte de palos de golf: un tambor giratorio con ranuras de enganche para colocar los palos. Reduce el tamaño de la bolsa y mantiene los palos ordenados y estáticos en todo momento, mejorando la experiencia del usuario.',
@@ -343,6 +357,7 @@ const uxui: Project[] = [
       { es: 'Personalización', en: 'Personalisation' },
       { es: 'Iteración', en: 'Iteration' },
     ],
+    summary: { es: 'E-commerce de collares personalizables: cómo generar confianza al comprar joyas online.', en: 'E-commerce for customisable necklaces: building trust when buying jewellery online.' },
     description: [
       {
         es: '¿Puedes confiar en una joya que nunca has tocado? Diseñé la web de Valvinia, una marca independiente de collares personalizados, para que comprar online no se sienta como un riesgo.',
@@ -575,6 +590,7 @@ const uxui: Project[] = [
       { es: 'Claridad', en: 'Clarity' },
       { es: 'Consistencia', en: 'Consistency' },
     ],
+    summary: { es: 'Evaluación heurística y rediseño de una app de nutrición en tres días.', en: 'A three-day heuristic evaluation and redesign of a nutrition app.' },
     description: [
       {
         es: 'Tres días, una app y diez heurísticos de usabilidad. En lugar de rediseñar todo el producto, busqué dónde pequeños cambios podían hacer la experiencia más fácil de entender.',
@@ -582,9 +598,9 @@ const uxui: Project[] = [
       },
     ],
     hero: screen(
-      'bitepal/portada-pantallas.png',
-      'Pantallas de BitePal en Figma: inicio, ficha de comida y pantalla de error, antes y después del rediseño',
-      'BitePal screens in Figma: home, food detail and error screen, before and after the redesign',
+      'bitepal/portada.jpg',
+      'Tres móviles con el rediseño de BitePal: el inicio con Pepe, la ficha de una tostada con sus macros y la pantalla de error',
+      'Three phones showing the BitePal redesign: the home with Pepe, a toast’s food page with its macros and the error screen',
     ),
     heroSide: 'right',
     facts: {
@@ -676,10 +692,11 @@ const uxui: Project[] = [
       {
         layout: 'gallery',
         title: { es: 'Antes y después', en: 'Before and after' },
+        columns: 1,
         images: [
-          screen('bitepal/inicio-antes-despues.png', 'Pantalla de inicio de BitePal antes y después del rediseño', 'BitePal home screen before and after the redesign', { es: 'Inicio: componentes más consistentes', en: 'Home: more consistent components' }),
-          screen('bitepal/estadisticas-antes-despues.png', 'Pantalla de comida y estadísticas antes y después del rediseño', 'Food and statistics screen before and after the redesign', { es: 'Estadísticas: información más fácil de comparar', en: 'Statistics: information that is easier to compare' }),
-          screen('bitepal/error-antes-despues.png', 'Pantalla de error antes y después del rediseño', 'Error screen before and after the redesign', { es: 'Error: qué ha pasado y qué hacer después', en: 'Error: what happened and what to do next' }),
+          screen('bitepal/inicio-antes-despues.jpg', 'Pantalla de inicio de BitePal antes y después del rediseño', 'BitePal home screen before and after the redesign', { es: 'Inicio: componentes más consistentes', en: 'Home: more consistent components' }),
+          screen('bitepal/comida-antes-despues.jpg', 'Pantalla de comida y estadísticas antes y después del rediseño', 'Food and statistics screen before and after the redesign', { es: 'Estadísticas: información más fácil de comparar', en: 'Statistics: information that is easier to compare' }),
+          screen('bitepal/error-antes-despues.jpg', 'Pantalla de error antes y después del rediseño', 'Error screen before and after the redesign', { es: 'Error: qué ha pasado y qué hacer después', en: 'Error: what happened and what to do next' }),
         ],
       },
       {
@@ -737,6 +754,7 @@ const uxui: Project[] = [
       { es: 'Aprendizaje', en: 'Learning' },
       { es: 'Disfrute', en: 'Enjoyment' },
     ],
+    summary: { es: 'App que acompaña paso a paso a quien hace repostería en casa.', en: 'An app that guides home bakers step by step.' },
     description: [
       {
         es: 'Convertí una de mis pasiones, la repostería, en un proyecto de UX/UI: ayudar a quien hornea en casa a sentirse seguro en la cocina, porque hornear debería consistir en disfrutar del proceso, no en preocuparse por si sale mal.',
@@ -919,6 +937,228 @@ const uxui: Project[] = [
       },
     ],
     mediumUrl: 'https://medium.com/@claraaraoz04/more-than-a-recipe-redesigning-the-baking-experience-dc3978e5a548',
+  },
+  {
+    slug: 'museoko',
+    category: 'ux-ui',
+    title: { es: 'Museoko', en: 'Museoko' },
+    subtitle: {
+      es: 'Una guía de museo personalizada: la misma obra, distintas formas de vivirla.',
+      en: 'A personalised museum guide: the same artwork, different ways of experiencing it.',
+    },
+    keywords: [
+      { es: 'Storytelling', en: 'Storytelling' },
+      { es: 'Contexto', en: 'Context' },
+      { es: 'Personalización', en: 'Personalisation' },
+    ],
+    summary: {
+      es: 'Guía de museo que cuenta cada obra en el formato que prefieres: vídeo, audio, juego o texto.',
+      en: 'A museum guide that tells each artwork in the format you prefer: video, audio, games or text.',
+    },
+    description: [
+      {
+        es: 'Nuestro primer proyecto de UX/UI partía de un wicked problem: ayudar a los museos a preservar el patrimonio cultural y, a la vez, hacerlo accesible a más gente. Empezamos convencidos de que los museos necesitaban más visitantes y terminamos en algo mucho más concreto: ayudar a cada visitante a conectar con la historia de lo que tiene delante.',
+        en: 'Our first UX/UI project started from a wicked problem: helping museums preserve cultural heritage while making it accessible to a wider audience. We began convinced that museums needed more visitors and ended up somewhere much more specific: helping each visitor connect with the story behind what they are looking at.',
+      },
+    ],
+    hero: screen(
+      'museoko/portada.jpg',
+      'Tres móviles con la app Museoko: la pantalla de bienvenida, la ficha de Las Meninas y la ruta por el Museo del Prado',
+      'Three phones showing the Museoko app: the welcome screen, the Las Meninas page and the route through the Museo del Prado',
+    ),
+    heroSide: 'right',
+    facts: {
+      role: { es: 'Diseñadora UX/UI · Investigación secundaria · Entrevistas', en: 'UX/UI Designer · Secondary Research · User Interviews' },
+      duration: { es: 'Septiembre 2026', en: 'September 2026' },
+      team: { es: 'Thomas · Marina · Roger · Clara', en: 'Thomas · Marina · Roger · Clara' },
+      tools: { es: 'Figma · FigJam · Prototipado asistido por IA', en: 'Figma · FigJam · AI-assisted prototyping' },
+    },
+    spreads: [
+      {
+        layout: 'step',
+        step: 'reto',
+        title: { es: 'Un problema grande, muchas preguntas pequeñas', en: 'A big problem, many smaller questions' },
+        text: [
+          {
+            es: 'Los museos tienen una misión difícil: preservar la cultura y, al mismo tiempo, hacer que tenga sentido para personas con intereses y conocimientos muy distintos. Al principio creíamos tener la respuesta: los museos necesitan atraer a más gente. Así que descompusimos el problema en preguntas más pequeñas.',
+            en: 'Museums have a difficult mission: preserving culture while making it meaningful to people with very different interests and levels of knowledge. At first we thought we had the answer: museums need to attract more people. So we broke the problem down into smaller questions.',
+          },
+        ],
+        bullets: [
+          { es: '¿Por qué la gente visita museos y por qué otros no van?', en: 'Why do people visit museums, and why don’t some people go?' },
+          { es: '¿Influyen la educación o el entorno cultural en cómo se entiende el arte?', en: 'Do education or cultural background affect how people understand art?' },
+          { es: '¿Son los museos lo bastante interactivos? ¿Qué hace que alguien quiera volver?', en: 'Are museums interactive enough? What makes someone want to return?' },
+        ],
+        quote: {
+          es: '¿Cómo podríamos ayudar a los museos a preservar el patrimonio cultural y hacerlo más accesible a un público más amplio?',
+          en: 'How might we help museums fulfil their mission of preserving cultural heritage while making it more accessible to a wider audience?',
+        },
+      },
+      {
+        layout: 'step',
+        step: 'investigacion',
+        title: { es: 'Investigar antes de proponer', en: 'Research before solutions' },
+        text: [
+          {
+            es: 'Con un marco de certezas, suposiciones y dudas separamos lo que sabíamos de lo que solo intuíamos. Suponíamos que los museos no eran interactivos, pero algunos, como el Musée Dior de París, ya ofrecen experiencias muy interactivas. El problema tenía que ser otro.',
+            en: 'With a Certainties, Assumptions and Doubts framework we separated what we knew from what we were guessing. We assumed museums weren’t interactive, but some, like the Musée Dior in Paris, already offer highly interactive experiences. The problem had to be something deeper.',
+          },
+          {
+            es: 'Centré mi investigación secundaria en la educación y el entorno cultural: si creces visitando museos, te resultan familiares; si no, puedes estar delante de una obra sin saber qué miras, por qué importa ni qué se supone que debes sentir.',
+            en: 'I focused my secondary research on education and cultural background: if you grow up visiting museums, they feel familiar; if not, you can stand in front of an artwork without knowing what you are looking at, why it matters or what you are supposed to feel.',
+          },
+          {
+            es: 'Preparamos entrevistas para quienes van a museos y quienes no. Nuestras primeras preguntas buscaban confirmar lo que ya creíamos; con nuestra TA las reformulamos para que fueran los usuarios quienes contaran sus experiencias.',
+            en: 'We prepared interviews for people who visit museums and people who don’t. Our first questions tried to confirm what we already believed; with our TA we rephrased them so users could tell us about their own experiences.',
+          },
+        ],
+        quote: {
+          es: 'Una buena pregunta de entrevista no lleva al usuario a tu respuesta: le deja espacio para darte una que no esperabas.',
+          en: 'A good interview question doesn’t lead the user to your answer. It creates space for an answer you weren’t expecting.',
+        },
+      },
+      {
+        layout: 'step',
+        step: 'usuario',
+        title: { es: 'No es solo una cuchara vieja', en: 'Not just an old spoon' },
+        text: [
+          {
+            es: 'Transcribimos las entrevistas en FigJam y las agrupamos en un affinity diagram. Un tema empezó a destacar: la relación entre el visitante y la obra. La gente no necesita necesariamente más información; a veces necesita mejor contexto.',
+            en: 'We transcribed the interviews in FigJam and grouped them in an affinity diagram. One theme stood out: the relationship between the visitor and the artwork. People don’t necessarily need more information; sometimes they need better context.',
+          },
+          {
+            es: 'Una cuchara antigua tras un cristal, con su nombre y su año, puede seguir pareciendo una cuchara oxidada. Si alguien te cuenta quién la usó, por qué se hizo y cómo sobrevivió cientos de años, el objeto es el mismo, pero tu relación con él no.',
+            en: 'An ancient spoon behind glass, with its name and year, can still feel like a rusty old spoon. If someone tells you who used it, why it was made and how it survived for centuries, the object is the same, but your relationship with it isn’t.',
+          },
+        ],
+        quote: {
+          es: 'Una historia da contexto, el contexto despierta curiosidad, y la curiosidad convierte una visita pasiva en una experiencia personal.',
+          en: 'A story gives context, context creates curiosity, and curiosity can turn a passive museum visit into a personal experience.',
+        },
+      },
+      {
+        layout: 'step',
+        step: 'definicion',
+        title: { es: 'Entender lo que miras para que te importe', en: 'Understanding what you see so you care about it' },
+        text: [
+          {
+            es: 'Nuestro usuario es un adulto joven, de 18 a 30 años, interesado en los museos pero al que le cuesta conectar la obra con la información que le da el museo. Su objetivo no es solo aprender más: es entender lo que mira de una forma que haga que le importe. Mapeamos su journey antes, durante y después de cada obra para ver sus emociones y problemas.',
+            en: 'Our user is a young adult, 18 to 30, interested in museums but struggling to connect the artwork with the information the museum provides. Their goal isn’t simply to learn more: it’s to understand what they are looking at in a way that makes them care. We mapped their journey before, during and after each artwork to see their emotions and pain points.',
+          },
+        ],
+        quote: {
+          es: 'El reto no era llevar a más gente al museo, sino ayudar a cada visitante a conectar con lo que ve.',
+          en: 'The challenge wasn’t getting more people through the doors, but helping each visitor connect with what they see.',
+        },
+      },
+      {
+        layout: 'step',
+        step: 'ideacion',
+        title: { es: '¿Y si el museo se adaptara a ti?', en: 'What if the museum adapted to you?' },
+        text: [
+          {
+            es: 'Generamos ideas físicas y digitales con varios ejercicios creativos hasta que una tomó forma: un museo que adapta la manera de contar sus historias a cada visitante. El contenido no tiene por qué cambiar; la forma de vivirlo, sí.',
+            en: 'We generated physical and digital ideas through several creative exercises until one took shape: a museum that adapts the way it tells its stories to each visitor. The content doesn’t have to change; the way you experience it can.',
+          },
+          {
+            es: 'Así nació Museoko, una guía personalizada que no sustituye al museo, sino que añade una capa más a la visita y une la obra, la información y el visitante:',
+            en: 'That became Museoko, a personalised guide that doesn’t replace the museum but adds another layer to the visit, bridging the artwork, the information and the visitor:',
+          },
+        ],
+        bullets: [
+          { es: 'Vídeos', en: 'Videos' },
+          { es: 'Audio y podcasts', en: 'Audio and podcasts' },
+          { es: 'Experiencias interactivas y juegos', en: 'Interactive experiences and games' },
+          { es: 'Texto e información visual', en: 'Text and visual information' },
+        ],
+        quote: { es: 'La misma obra. Distintas formas de vivirla.', en: 'Same artwork. Different ways of experiencing it.' },
+        images: [
+          screen(
+            'museoko/onboarding.jpg',
+            'Dos pantallas de onboarding: cómo prefieres descubrir el arte y con qué frecuencia visitas museos',
+            'Two onboarding screens: how you like to discover art and how often you visit museums',
+          ),
+        ],
+      },
+      {
+        layout: 'step',
+        step: 'diseno',
+        title: { es: 'De la llegada al museo a cada obra', en: 'From arriving at the museum to each artwork' },
+        text: [
+          {
+            es: 'Creamos un user flow simplificado de seis pasos, centrado en el recorrido esencial, y lo exploramos en wireframes de baja fidelidad. Después usamos IA para desarrollar una versión de fidelidad media a partir de las ideas ya definidas, para centrarnos en la experiencia sin pulir pantallas demasiado pronto.',
+            en: 'We created a simplified six-step user flow focused on the essential journey and explored it in low-fidelity wireframes. We then used AI to develop a mid-fidelity version from the ideas we had established, keeping the focus on the experience rather than polishing screens too early.',
+          },
+          {
+            es: 'El flujo final recorre la visita: elegir museo, seguir una ruta por salas, decidir cómo explorar cada obra, escanearla y descubrir su historia, hasta el resumen de la visita.',
+            en: 'The final flow follows the visit: choosing a museum, following a route through the rooms, deciding how to explore each artwork, scanning it and discovering its story, through to a summary of the visit.',
+          },
+        ],
+        images: [
+          screen(
+            'museoko/flujo-final.png',
+            'Wireframes de baja fidelidad del flujo completo: bienvenida, onboarding, museos, mapa, formatos, escáner, obra y cierre',
+            'Low-fidelity wireframes of the full flow: welcome, onboarding, museums, map, formats, scanner, artwork and closing',
+          ),
+          screen(
+            'museoko/ruta.jpg',
+            'La Home con museos cercanos, la ruta por la planta 1 del Prado y la elección del formato para explorar la obra',
+            'The Home with nearby museums, the route through floor 1 of the Prado and choosing a format to explore the artwork',
+          ),
+        ],
+      },
+      {
+        layout: 'step',
+        step: 'testing',
+        title: { es: 'Cuando el prototipo no contaba toda la historia', en: 'When the prototype wasn’t telling the whole story' },
+        text: [
+          {
+            es: 'La presentación final nos dio uno de los feedbacks más útiles del proyecto. Al profesor le convenció el storytelling, pero vio una desconexión entre cómo explicábamos el concepto y lo que comunicaba el prototipo: lo contábamos más innovador de lo que se veía.',
+            en: 'The final presentation gave us some of the most useful feedback of the project. Our teacher found the storytelling strong but saw a disconnect between how we explained the concept and what the prototype communicated: we described it as more innovative than it looked.',
+          },
+          {
+            es: 'No se trataba de añadir más funciones, sino de hacer visible la personalización. Museoko no es «una app que te habla de cuadros»: es una experiencia que cambia cómo te cuenta la historia según cómo prefieras vivirla.',
+            en: 'The point wasn’t to add more features but to make the personalisation visible. Museoko isn’t “an app that tells you about paintings”: it’s an experience that changes how it tells you the story depending on how you prefer to experience it.',
+          },
+        ],
+        quote: {
+          es: 'Un buen concepto puede perder claridad si la interfaz no comunica la idea principal con fuerza.',
+          en: 'A good concept can still lose clarity if the interface doesn’t communicate the core idea strongly enough.',
+        },
+        images: [
+          screen(
+            'museoko/en-la-obra.jpg',
+            'El escáner encuadrando Las Meninas y la ficha de la obra con su historia y un vídeo de dos minutos',
+            'The scanner framing Las Meninas and the artwork page with its story and a two-minute video',
+          ),
+          screen(
+            'museoko/cierre.jpg',
+            'Pantalla de ruta completada con las obras favoritas y la valoración final de la visita',
+            'Route complete screen with the favourite works and the final rating of the visit',
+          ),
+        ],
+      },
+      {
+        layout: 'step',
+        step: 'resultado',
+        title: { es: 'Investigar también es demostrarte que te equivocas', en: 'Research is also about proving yourself wrong' },
+        text: [
+          {
+            es: 'Empezamos con «los museos necesitan atraer más visitantes» y terminamos en «los visitantes pueden necesitar formas distintas de conectar con las historias detrás de los objetos culturales». Ese cambio llegó porque dejamos de intentar resolver el problema demasiado pronto.',
+            en: 'We started with “museums need to attract more visitors” and ended with “visitors may need different ways to connect with the stories behind cultural objects”. That shift happened because we stopped trying to solve the problem too early.',
+          },
+          {
+            es: 'Quizá la accesibilidad no sea solo hacer un museo más fácil de visitar, sino hacer más fácil conectar con las historias que guarda. Esa era la idea detrás de Museoko: no cambiar el arte ni el museo, sino la manera en que la historia llega a quien está delante.',
+            en: 'Maybe accessibility isn’t only about making a museum easier to enter, but also about making the stories inside it easier to connect with. That was the idea behind Museoko: not changing the art or the museum, but the way the story reaches the person standing in front of it.',
+          },
+        ],
+        quote: {
+          es: 'A veces lo más valioso que puedes descubrir es que tu pregunta inicial estaba equivocada.',
+          en: 'Sometimes the most valuable thing you can discover is that your original question was wrong.',
+        },
+      },
+    ],
+    mediumUrl: 'https://medium.com/@claraaraoz04/museoko-rethinking-the-museum-experience-through-storytelling-1f15c1a0f6d5',
   },
 ];
 

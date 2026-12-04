@@ -14,10 +14,14 @@ interface Props {
   priority?: boolean;
   /** la imagen ocupa todo el alto de su celda */
   fill?: boolean;
+  /** formato fijo recortado, p. ej. '16 / 10' (tarjetas de proyecto) */
+  ratio?: string;
   class?: string;
 }
 
-const { img, lang, sizes = '(max-width: 767px) 100vw, 50vw', priority = false, fill = true, class: className } = Astro.props;
+const { img, lang, sizes = '(max-width: 767px) 100vw, 50vw', priority = false, fill: fillProp = true, ratio, class: className } = Astro.props;
+// con formato fijo, la imagen se recorta (cover) dentro de ese formato
+const fill = ratio ? false : fillProp;
 const meta = findImage(img.src);
 const isSketch = img.kind === 'sketch';
 const alt = img.alt[lang];
@@ -25,13 +29,19 @@ const alt = img.alt[lang];
 const widths = meta ? [480, 800, 1200, 1600, 2000, 2400].filter((w) => w < meta.width) : [];
 if (meta) widths.push(Math.min(meta.width, 2400));
 // Con tamaño natural, la imagen no se muestra más grande que su ancho real en píxeles.
-const style = meta
-  ? `--ar: ${meta.width} / ${meta.height};${fill ? '' : ` max-width: ${meta.width}px;`}`
-  : undefined;
+const style = ratio
+  ? `--ar: ${ratio};`
+  : meta
+    ? `--ar: ${meta.width} / ${meta.height};${fill ? '' : ` max-width: ${meta.width}px;`}`
+    : undefined;
 ---
 
 <figure
-  class:list={['media', { 'media--sketch': isSketch, 'media--contain': img.fit === 'contain', 'media--fill': fill, reveal: !priority }, className]}
+  class:list={[
+    'media',
+    { 'media--sketch': isSketch && !ratio, 'media--contain': img.fit === 'contain' && !ratio, 'media--fill': fill, reveal: !priority },
+    className,
+  ]}
   style={style}
 >
   {

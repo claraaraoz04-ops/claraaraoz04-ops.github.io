@@ -16,7 +16,7 @@ export const ui = {
     navLabel: 'Navegación principal',
     langLabel: 'Cambiar idioma',
     skip: 'Saltar al contenido',
-    index: 'Índice',
+    index: 'Todos los proyectos',
     filters: { all: 'Todo', industrial: 'Industrial', 'ux-ui': 'UX-UI' },
     filterLabel: 'Filtrar proyectos',
     comingSoon: 'Próximamente',
@@ -44,6 +44,20 @@ export const ui = {
     placeholder: 'Imagen pendiente',
     figmaPending: 'Prototipo de Figma pendiente',
     seeProject: 'Ver proyecto',
+    readCase: 'Leer case study',
+    heroIntro: 'Diseño productos digitales y físicos, de la investigación con usuarios al prototipo.',
+    sections: {
+      'ux-ui': {
+        title: 'Diseño UX/UI',
+        intro: 'Case studies del bootcamp de UX/UI de Ironhack: investigación con personas reales, prototipos y testing.',
+        jump: 'Ver UX/UI',
+      },
+      industrial: {
+        title: 'Diseño industrial',
+        intro: 'Proyectos del grado en Diseño de Producto en UDIT: bocetos, prototipos y renders.',
+        jump: 'Ver diseño industrial',
+      },
+    },
     facts: { role: 'Rol', duration: 'Duración', team: 'Equipo', tools: 'Herramientas' },
     steps: {
       reto: 'Reto',
@@ -69,7 +83,7 @@ export const ui = {
     navLabel: 'Main navigation',
     langLabel: 'Change language',
     skip: 'Skip to content',
-    index: 'Index',
+    index: 'All projects',
     filters: { all: 'All', industrial: 'Industrial', 'ux-ui': 'UX-UI' },
     filterLabel: 'Filter projects',
     comingSoon: 'Coming soon',
@@ -97,6 +111,20 @@ export const ui = {
     placeholder: 'Image pending',
     figmaPending: 'Figma prototype pending',
     seeProject: 'View project',
+    readCase: 'Read case study',
+    heroIntro: 'I design digital and physical products, from user research to prototype.',
+    sections: {
+      'ux-ui': {
+        title: 'UX/UI design',
+        intro: 'Case studies from the Ironhack UX/UI bootcamp: research with real people, prototypes and testing.',
+        jump: 'See UX/UI',
+      },
+      industrial: {
+        title: 'Industrial design',
+        intro: 'Projects from the Product Design degree at UDIT: sketches, prototypes and renders.',
+        jump: 'See industrial design',
+      },
+    },
     facts: { role: 'Role', duration: 'Duration', team: 'Team', tools: 'Tools' },
     steps: {
       reto: 'Challenge',

@@ -1,7 +1,7 @@
 ---
+// Trabajo: todos los proyectos en dos secciones, UX/UI primero.
 import Base from '../layouts/Base.astro';
-import WorkIndex from '../components/WorkIndex.astro';
-import Band from '../components/Band.astro';
+import ProjectSection from '../components/ProjectSection.astro';
 import { routes, t, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -9,9 +9,56 @@ interface Props {
 }
 
 const { lang } = Astro.props;
+const ui = t(lang);
 ---
 
-<Base lang={lang} title={t(lang).nav.work} altUrl={routes.work[lang === 'es' ? 'en' : 'es']} current="work">
-  <WorkIndex lang={lang} as="h1" />
-  <Band cols={[2, 1, 1]} />
+<Base lang={lang} title={ui.nav.work} altUrl={routes.work[lang === 'es' ? 'en' : 'es']} current="work">
+  <section class="sheet work-head" data-draw>
+    <div class="cell c-first work-head__title v-end" data-draw>
+      <h1 class="display">{ui.nav.work}</h1>
+    </div>
+    <div class="cell c-last work-head__jump v-end" data-draw>
+      <p>
+        <a href="#ux-ui">{ui.sections['ux-ui'].title}</a>
+        <a href="#industrial">{ui.sections.industrial.title}</a>
+      </p>
+    </div>
+  </section>
+
+  <ProjectSection category="ux-ui" lang={lang} />
+  <ProjectSection category="industrial" lang={lang} />
 </Base>
+
+<style>
+  .work-head {
+    grid-template-columns: 1.15fr 1fr;
+    min-height: clamp(180px, 26vh, 300px);
+  }
+
+  .work-head__title .display {
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+  }
+
+  .work-head__jump p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.75rem;
+  }
+
+  .work-head__jump a {
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.3em;
+  }
+
+  .work-head__jump a:hover {
+    text-decoration-color: transparent;
+  }
+
+  @media (max-width: 767px) {
+    .work-head__title {
+      padding-top: 64px;
+    }
+  }
+</style>

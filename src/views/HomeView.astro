@@ -1,9 +1,11 @@
 ---
-// Portada: réplica de la primera página del PDF + índice de proyectos.
+// Portada: nombre y una frase junto a un mosaico de proyectos, y debajo
+// las dos secciones (UX/UI primero, después diseño industrial).
 import Base from '../layouts/Base.astro';
-import ContactDetails from '../components/ContactDetails.astro';
-import WorkIndex from '../components/WorkIndex.astro';
-import { routes, t, type Lang } from '../i18n/ui';
+import Media from '../components/Media.astro';
+import ProjectSection from '../components/ProjectSection.astro';
+import { projects } from '../data/projects';
+import { projectUrl, routes, t, type Lang } from '../i18n/ui';
 import { site } from '../data/site';
 
 interface Props {
@@ -12,100 +14,210 @@ interface Props {
 
 const { lang } = Astro.props;
 const ui = t(lang);
+
+// Proyectos del mosaico de la portada: dos de UX/UI arriba y dos industriales abajo.
+const featuredSlugs = ['valvinia', 'bakey', 'tabu-by-dana', 'ice-gin'];
+const featured = featuredSlugs.map((slug) => projects.find((p) => p.slug === slug)).filter((p) => p !== undefined);
 ---
 
 <Base lang={lang} altUrl={routes.home[lang === 'es' ? 'en' : 'es']} current="home">
-  <div class="cover">
-    <section class="sheet cover__top d-no-rails" data-draw>
-      <div class="cell c-first no-t m-short" data-draw></div>
-      <div class="cell no-t m-hide" data-draw></div>
-      <div class="cell c-last no-t m-hide" data-draw></div>
+  <section class="sheet hero" data-draw>
+    <div class="cell c-first hero__intro" data-draw>
+      <h1 class="hero__name">{site.name}</h1>
+      <p class="hero__role">{ui.subtitle}</p>
+      <p class="hero__lede">{ui.heroIntro}</p>
+      <p class="hero__jump">
+        <a href="#ux-ui">{ui.sections['ux-ui'].jump} ↓</a>
+        <a href="#industrial">{ui.sections.industrial.jump} ↓</a>
+      </p>
+    </div>
 
-      <div class="cell c-first m-hide" data-draw></div>
-      <div class="cell cover__name v-center" data-draw>
-        <h1 class="serif">
-          <span class="cover__title">{site.name}</span>
-          <span class="cover__subtitle">{ui.subtitle}</span>
-        </h1>
-      </div>
-      <div class="cell c-last m-hide" data-draw></div>
+    <div class="cell c-last hero__mosaic" data-draw>
+      <ul class="mosaic">
+        {
+          featured.map((p, i) => (
+            <li>
+              <a class="mosaic__item" href={projectUrl(p.slug, lang)}>
+                <Media
+                  img={{ ...(p.cardImage ?? p.hero), kind: 'photo', fit: 'cover' }}
+                  lang={lang}
+                  priority={i < 2}
+                  sizes="(max-width: 767px) 50vw, 30vw"
+                />
+                <span class="mosaic__caption">
+                  <span class="mosaic__title">{p.title[lang]}</span>
+                  <span class="mosaic__cat">{ui.filters[p.category]}</span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
 
-      <div class="cell c-first m-hide" data-draw></div>
-      <div class="cell m-hide" data-draw></div>
-      <div class="cell c-last m-hide" data-draw></div>
-    </section>
-
-    <section class="sheet cover__bottom d-no-rails" data-draw>
-      <div class="cell c-first m-hide" data-draw></div>
-      <div class="cell cover__contact" data-draw>
-        <ContactDetails lang={lang} />
-      </div>
-      <div class="cell c-last m-hide" data-draw></div>
-
-      <div class="cell c-first m-short" data-draw></div>
-      <div class="cell m-hide" data-draw></div>
-      <div class="cell c-last m-hide" data-draw></div>
-    </section>
-  </div>
-
-  <WorkIndex lang={lang} />
+  <ProjectSection category="ux-ui" lang={lang} />
+  <ProjectSection category="industrial" lang={lang} />
 </Base>
 
 <style>
-  .cover {
-    display: grid;
-    grid-template-rows: 3fr 2fr;
-    min-height: calc(100svh - var(--header-h));
+  .hero {
+    grid-template-columns: 1fr 1.45fr;
+    min-height: clamp(560px, calc(100svh - var(--header-h)), 920px);
   }
 
-  .cover__top {
-    grid-template-columns: 1fr 4.2fr 1fr;
-    grid-template-rows: 1.6fr auto 1fr;
+  .hero__intro {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 1.1rem;
+    padding-top: clamp(40px, 6vw, 96px);
+    padding-bottom: clamp(32px, 4vw, 64px);
   }
 
-  .cover__bottom {
-    grid-template-columns: 1fr 1.2fr 1.05fr;
-    grid-template-rows: auto 1fr;
-  }
-
-  .cover__name {
-    text-align: center;
-    padding-top: clamp(20px, 3vw, 44px);
-    padding-bottom: clamp(20px, 3vw, 44px);
-  }
-
-  .cover__name h1 {
+  .hero__name {
+    font-family: var(--serif);
     font-weight: 400;
-    line-height: 1.12;
-  }
-
-  .cover__title {
-    display: block;
-    font-size: clamp(2rem, 4.6vw, 4.6rem);
+    font-size: clamp(2.6rem, 5.2vw, 5.25rem);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
     text-wrap: balance;
+    max-width: 9ch;
   }
 
-  .cover__subtitle {
-    display: block;
-    margin-top: 0.5em;
-    font-size: clamp(1.05rem, 2vw, 1.9rem);
+  .hero__role {
+    font-family: var(--serif);
+    font-size: clamp(1.1rem, 1.6vw, 1.45rem);
+    line-height: 1.3;
+  }
+
+  .hero__lede {
+    max-width: 34ch;
+    font-size: clamp(1rem, 1.15vw, 1.125rem);
+  }
+
+  .hero__jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.75rem;
+    margin-top: 0.75rem;
+  }
+
+  .hero__jump a {
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.3em;
+  }
+
+  .hero__jump a:hover {
+    text-decoration-color: transparent;
+  }
+
+  /* mosaico: 2 × 2 dentro de la celda, separado por las mismas reglas de la rejilla */
+  .sheet > .cell.hero__mosaic {
+    padding: 0;
+    display: flex;
+  }
+
+  .mosaic {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: var(--rule-w);
+    margin: 0 var(--inr) 0 0;
+    padding: 0;
+    list-style: none;
+    background: var(--rule);
+  }
+
+  .mosaic li {
+    display: flex;
+    min-height: 0;
+    background: var(--cream);
+  }
+
+  .mosaic__item {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 0;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .mosaic__item > :global(.media) {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .mosaic__item :global(.media img) {
+    transition: transform 0.8s var(--ease-out);
+  }
+
+  .mosaic__caption {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.85rem clamp(14px, 1.4vw, 20px);
+  }
+
+  .mosaic__title {
+    font-family: var(--serif);
+    text-transform: uppercase;
+    font-size: clamp(1rem, 1.3vw, 1.25rem);
+  }
+
+  .mosaic__cat {
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+  }
+
+  .mosaic__item:hover :global(.media img) {
+    transform: scale(1.04);
+  }
+
+  .mosaic__item:hover .mosaic__title {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .mosaic__item:focus-visible {
+    outline: 2px solid var(--rule);
+    outline-offset: -6px;
   }
 
   @media (max-width: 767px) {
-    .cover {
-      display: block;
+    .hero {
       min-height: 0;
     }
-    .cover__top > .cell.m-short {
-      min-height: 22svh;
+    .hero__intro {
+      padding-top: 56px;
+      padding-bottom: 36px;
     }
-    .cover__name {
-      text-align: left;
-      padding-top: 40px;
-      padding-bottom: 40px;
+    .hero__name {
+      max-width: none;
     }
-    .cover__bottom > .cell.m-short {
-      min-height: 72px;
+    .mosaic {
+      margin: 0 0 0 var(--inl);
+    }
+    .mosaic__item > :global(.media) {
+      flex: none;
+      aspect-ratio: 4 / 5;
+    }
+    .mosaic__caption {
+      flex-direction: column;
+      gap: 0.15rem;
+      padding: 0.7rem 12px 0.9rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mosaic__item:hover :global(.media img) {
+      transform: none;
     }
   }
 </style>
