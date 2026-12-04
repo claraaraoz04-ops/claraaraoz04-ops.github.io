@@ -302,12 +302,16 @@ const industrial: Project[] = [
         en: 'A birdhouse inspired by flowing curves and organic forms. A functional shelter with a light aesthetic that blends into its natural surroundings and represents the abstract shape of a bird.',
       },
     ],
-    hero: photo('bird/render-casas.jpg', 'Render de dos casas para pájaros de madera curvada', 'Render of two curved wooden birdhouses'),
+    hero: { ...photo('bird/render-bird.webp', 'Render de la casa para pájaros Bird en madera clara, con su silueta curva de pájaro', 'Render of the Bird birdhouse in light wood, with its curved bird silhouette'), fit: 'contain' },
     heroSide: 'right',
     spreads: [
       {
         layout: 'full-bleed',
         image: sketch('bird/bocetos.jpg', 'Hoja de bocetos con las curvas y el despiece de la casa para pájaros', 'Sketch sheet with the curves and parts of the birdhouse'),
+      },
+      {
+        layout: 'full-bleed',
+        image: photo('bird/render-casas.jpg', 'Render de dos casas para pájaros de madera curvada', 'Render of two curved wooden birdhouses'),
       },
     ],
   },
@@ -670,8 +674,8 @@ const uxui: Project[] = [
           },
         ],
         images: [
-          screen('bitepal/bocetos-01.jpg', 'Bocetos a lápiz en un cuaderno con ideas para los componentes de calorías y agua', 'Pencil sketches in a notebook exploring the calorie and water components'),
-          screen('bitepal/bocetos-02.jpg', 'Bocetos a lápiz de la pantalla de estadísticas y la pantalla de error', 'Pencil sketches of the statistics screen and the error screen'),
+          screen('bitepal/bocetos-01.jpg', 'Bocetos a lápiz de baja fidelidad con variantes de los componentes de calorías, macros y agua', 'Low-fidelity pencil sketches with variants of the calorie, macro and water components'),
+          screen('bitepal/bocetos-02.jpg', 'Bocetos a lápiz de la puntuación nutricional, las estadísticas semanales, la ficha de comida y el soporte para errores', 'Pencil sketches of the nutritional score, weekly statistics, food page and error support'),
         ],
       },
       {
@@ -993,6 +997,14 @@ const uxui: Project[] = [
           es: '¿Cómo podríamos ayudar a los museos a preservar el patrimonio cultural y hacerlo más accesible a un público más amplio?',
           en: 'How might we help museums fulfil their mission of preserving cultural heritage while making it more accessible to a wider audience?',
         },
+      },
+      {
+        layout: 'full-bleed',
+        image: screen(
+          'museoko/sistema-de-diseno.jpg',
+          'Sistema de diseño de Museoko: buscador, opciones, barra de navegación, progreso, tarjetas de museo y de obra, chips, valoraciones, avisos y botones',
+          'Museoko design system: search field, options, tab bar, progress, museum and artwork cards, chips, ratings, toasts and buttons',
+        ),
       },
       {
         layout: 'step',
