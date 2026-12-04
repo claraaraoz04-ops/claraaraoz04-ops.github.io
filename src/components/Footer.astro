@@ -24,7 +24,7 @@ const ui = t(lang);
     <ContactDetails lang={lang} />
   </div>
   <div class="cell c-last f-copy v-end" data-draw>
-    <p class="eyebrow">© {new Date().getFullYear()} {site.name}</p>
+    <p>© {new Date().getFullYear()} {site.name}</p>
   </div>
 </footer>
 
@@ -40,7 +40,8 @@ const ui = t(lang);
   }
 
   .f-copy p {
-    font-size: 0.6875rem;
+    font-size: 0.8125rem;
+    color: var(--ink-soft);
   }
 
   @media (max-width: 767px) {
